@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#123047">
+    <title>Controle360 | Gestão Financeira</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Controle360</h1>
+        <p>Gestão financeira inteligente para seu negócio.</p>
+    </header>
+
+    <nav class="menu-principal" aria-label="Navegação principal">
+        <button type="button" data-page="painel" class="menu-ativo" aria-current="page">Painel</button>
+        <button type="button" data-page="movimentacoes">Movimentações</button>
+        <button type="button" data-page="assinaturas">Assinaturas</button>
+        <button type="button" data-page="relatorios">Relatórios</button>
+    </nav>
+
+    <main>
+
+        <!-- PAINEL -->
+        <div id="pagina-painel" class="pagina">
+
+            <section>
+                <h2>Visão geral</h2>
+                <div class="cards">
+                    <div class="card">
+                        <h3>Despesas mensais em assinaturas</h3>
+                        <p id="total">R$ 0,00</p>
+                    </div>
+                    <div class="card">
+                        <h3>Assinaturas cadastradas</h3>
+                        <p id="quantidade">0</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Separação financeira</h2>
+                <p>Mantenha o dinheiro pessoal separado do dinheiro da empresa.</p>
+                <div class="cards">
+                    <div class="card">
+                        <h3>Saldo pessoal</h3>
+                        <p id="saldoPessoal">R$ 0,00</p>
+                    </div>
+                    <div class="card">
+                        <h3>Saldo da empresa</h3>
+                        <p id="saldoEmpresa">R$ 0,00</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="areaBackup">
+                <h2>Backup e segurança</h2>
+                <p>Proteja suas informações financeiras.</p>
+
+                <div class="cards">
+                    <div class="card">
+                        <h3>Exportar dados</h3>
+                        <p>Salve uma cópia das suas informações.</p>
+                        <button type="button" id="btnExportar">Baixar backup</button>
+                    </div>
+
+                    <div class="card">
+                        <h3>Restaurar dados</h3>
+                        <p>Recupere um backup anterior.</p>
+                        <label for="arquivoBackup">Selecionar arquivo JSON</label>
+                        <input type="file" id="arquivoBackup" accept=".json,application/json">
+                        <button type="button" id="btnImportar">Restaurar backup</button>
+                    </div>
+                </div>
+
+                <p id="statusBackup" role="status" aria-live="polite">
+                    Seus dados estão armazenados neste navegador.
+                </p>
+            </section>
+        </div>
+
+        <!-- MOVIMENTAÇÕES -->
+        <div id="pagina-movimentacoes" class="pagina" hidden>
+
+            <section>
+                <h2>Registrar movimentação</h2>
+
+                <form id="formMovimentacao">
+
+                    <label for="descricao">Descrição</label>
+                    <input type="text" id="descricao"
+                        maxlength="100" placeholder="Ex: Venda de produto" required>
+
+                    <label for="valorMovimentacao">Valor (R$)</label>
+                    <input type="number" id="valorMovimentacao"
+                        min="0.01" step="0.01" placeholder="Ex: 150.00" required>
+
+                    <label for="tipoMovimentacao">Tipo</label>
+                    <select id="tipoMovimentacao" required>
+                        <option value="entrada">Entrada de dinheiro</option>
+                        <option value="saida">Saída de dinheiro</option>
+                    </select>
+
+                    <label for="categoriaMovimentacao">Categoria</label>
+                    <select id="categoriaMovimentacao" required></select>
+
+                    <label for="origemDinheiro">Conta</label>
+                    <select id="origemDinheiro" required>
+                        <option value="empresa">Dinheiro da empresa</option>
+                        <option value="pessoal">Dinheiro pessoal</option>
+                    </select>
+
+                    <label for="dataMovimentacao">Data</label>
+                    <input type="date" id="dataMovimentacao" required>
+
+                    <button type="submit">Registrar movimentação</button>
+                </form>
+            </section>
+
+            <section>
+                <h2>Histórico financeiro</h2>
+
+                <div class="filtros-historico">
+                    <label for="pesquisaMovimentacao">Pesquisar descrição</label>
+                    <input type="search" id="pesquisaMovimentacao"
+                        placeholder="Digite uma descrição...">
+
+                    <label for="filtroTipo">Tipo</label>
+                    <select id="filtroTipo">
+                        <option value="todos">Todas</option>
+                        <option value="entrada">Entradas</option>
+                        <option value="saida">Saídas</option>
+                    </select>
+
+                    <label for="filtroCategoria">Categoria</label>
+                    <select id="filtroCategoria">
+                        <option value="todas">Todas as categorias</option>
+                    </select>
+
+                    <label for="filtroConta">Conta</label>
+                    <select id="filtroConta">
+                        <option value="todas">Todas</option>
+                        <option value="empresa">Empresa</option>
+                        <option value="pessoal">Pessoal</option>
+                    </select>
+                </div>
+
+                <div id="listaMovimentacoes">
+                    Nenhuma movimentação registrada.
+                </div>
+            </section>
+        </div>
+
+        <!-- ASSINATURAS -->
+        <div id="pagina-assinaturas" class="pagina" hidden>
+
+            <section>
+                <h2>Cadastrar assinatura</h2>
+
+                <form id="formulario">
+                    <label for="nome">Nome do serviço</label>
+                    <input type="text" id="nome" maxlength="100"
+                        placeholder="Ex: Netflix" required>
+
+                    <label for="valor">Valor mensal (R$)</label>
+                    <input type="number" id="valor"
+                        min="0.01" step="0.01" required>
+
+                    <label for="data">Próxima renovação</label>
+                    <input type="date" id="data" required>
+
+                    <button type="submit" id="btnSalvarAssinatura">
+                        Adicionar assinatura
+                    </button>
+                </form>
+            </section>
+
+            <section>
+                <h2>Alertas de renovação</h2>
+                <div id="alertas">Nenhum alerta no momento.</div>
+            </section>
+
+            <section>
+                <h2>Minhas assinaturas</h2>
+                <div id="assinaturas">Nenhuma assinatura cadastrada.</div>
+            </section>
+        </div>
+
+        <!-- RELATÓRIOS -->
+        <div id="pagina-relatorios" class="pagina" hidden>
+
+            <section>
+                <h2>Relatórios financeiros</h2>
+                <p>Resumo das movimentações da empresa no mês selecionado.</p>
+
+                <div class="filtro-relatorio">
+                    <label for="filtroPeriodo">Consultar por mês</label>
+                    <input type="month" id="filtroPeriodo">
+                </div>
+
+                <div class="cards">
+                    <div class="card">
+                        <h3>Total recebido pela empresa</h3>
+                        <p id="entradasMes">R$ 0,00</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Total gasto pela empresa</h3>
+                        <p id="saidasMes">R$ 0,00</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Resultado da empresa</h3>
+                        <p id="resultadoMes">R$ 0,00</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Maior movimentação</h3>
+                        <p id="contaDestaque">Nenhuma</p>
+                    </div>
+                </div>
+
+                <div class="grafico-container">
+                    <h3>Entradas x Saídas</h3>
+
+                    <div class="barra-relatorio">
+                        <span>Entradas</span>
+                        <div class="barra-fundo">
+                            <div id="barraEntradas" class="barra-entrada"></div>
+                        </div>
+                        <strong id="percentualEntradas">0%</strong>
+                    </div>
+
+                    <div class="barra-relatorio">
+                        <span>Saídas</span>
+                        <div class="barra-fundo">
+                            <div id="barraSaidas" class="barra-saida"></div>
+                        </div>
+                        <strong id="percentualSaidas">0%</strong>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Gastos por categoria</h2>
+                <p>Veja como o dinheiro da empresa foi distribuído.</p>
+
+                <div id="maiorCategoria" class="destaque-categoria">
+                    Nenhum gasto registrado neste mês.
+                </div>
+
+                <div id="relatorioCategorias" class="relatorio-categorias">
+                    Nenhuma categoria com gastos.
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>Controle360 - Gestão mais inteligente.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="backup.js"></script>
+
+</body>
+</html>
